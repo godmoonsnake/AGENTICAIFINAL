@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northstar | Onboarding</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#intake"><span class="mark" aria-hidden="true">✦</span><span>Northstar<small>People Operations</small></span></a>
+      <nav aria-label="Workspace">
+        <a href="#intake" data-nav="intake"><span aria-hidden="true">＋</span> New onboarding</a>
+        <a href="#checklist" data-nav="checklist"><span aria-hidden="true">☷</span> Checklists</a>
+        <a href="#questions" data-nav="questions"><span aria-hidden="true">?</span> Policy assistant</a>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Fictional demo workspace</div>
+    </aside>
+    <main>
+      <header class="top"><span>People Operations <b>/</b> Onboarding</span><a href="http://127.0.0.1:8025" target="_blank" rel="noopener">Open demo inbox ↗</a></header>
+      <div class="content">
+        <section id="intake" class="view">
+          <div class="page-heading">
+            <p class="eyebrow">EMPLOYEE ONBOARDING</p>
+            <h1>Start an onboarding</h1>
+            <p>Create a checklist from your new hire’s role and send it to People Operations for review.</p>
+          </div>
+          <div class="intake-grid">
+            <div class="panel">
+              <h2>New hire details</h2>
+              <form id="intake-form">
+                <label>Employee name<input name="name" required maxlength="100" placeholder="e.g. Maya Shah" autocomplete="off"></label>
+                <label>Demo email<input name="email" type="email" required maxlength="160" placeholder="maya@northstar.example" autocomplete="off"></label>
+                <div class="columns">
+                  <label>Role<select name="role" required></select></label>
+                  <label>Start date<input name="start_date" type="date" required></label>
+                </div>
+                <div class="actions"><button type="submit">Create checklist <span aria-hidden="true">→</span></button><button type="button" id="sample" class="secondary">Fill sample</button></div>
+                <p class="notice" aria-live="polite" id="intake-notice"></p>
+              </form>
+            </div>
+            <div class="panel process">
+              <h2>What happens next</h2>
+              <ol>
+                <li><div><h3>Retrieve role requirements</h3><p>The HR and IT specialists find the relevant policy sections.</p></div></li>
+                <li><div><h3>Check for gaps and conflicts</h3><p>The Coordinator attaches sources and flags anything that needs attention.</p></div></li>
+                <li><div><h3>Review and send</h3><p>People Operations decides whether to approve. Approved checklists go to the demo inbox.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+        <section id="checklist" class="view" hidden>
+          <div class="page-heading">
+            <p class="eyebrow">CASE MANAGEMENT</p>
+            <h1>Onboarding checklists</h1>
+            <p>Look up a case to review its requirements, policy sources, and activity.</p>
+          </div>
+          <form class="panel lookup" id="lookup-form">
+            <label>Checklist ID<input name="id" placeholder="Paste a checklist ID" required></label>
+            <button type="submit">Look up</button>
+            <p class="notice" id="lookup-notice" aria-live="polite"></p>
+          </form>
+          <div id="case"></div>
+          <template id="review-template">
+            <form>
+              <div class="columns">
+                <label>Reviewer name<input name="reviewer" maxlength="100" required></label>
+                <label>HR review key<input name="hr_key" type="password" required autocomplete="off"></label>
+              </div>
+              <label>Decision note<input name="note" maxlength="100" required></label>
+              <div class="actions"><button type="submit" value="approve">Approve and send</button><button type="submit" value="reject" class="secondary danger">Reject</button></div>
+              <p class="notice" aria-live="polite"></p>
+            </form>
+          </template>
+        </section>
+        <section id="questions" class="view" hidden>
+          <div class="page-heading">
+            <p class="eyebrow">POLICY KNOWLEDGE</p>
+            <h1>Ask the policy assistant</h1>
+            <p>Get answers with citations from the fictional HR handbook and IT guide.</p>
+          </div>
+          <div class="panel question-panel">
+            <form id="question-form">
+              <label>Role<select name="role" required></select></label>
+              <label>Question<textarea name="question" minlength="3" maxlength="400" required placeholder="How do I get repository access?"></textarea></label>
+              <button type="submit">Ask policy assistant <span aria-hidden="true">→</span></button>
+              <p class="notice" id="question-notice" aria-live="polite"></p>
+            </form>
+            <div id="answer" aria-live="polite"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

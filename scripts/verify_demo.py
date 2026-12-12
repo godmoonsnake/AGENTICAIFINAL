@@ -66,10 +66,18 @@ def main():
     evidence["unauthorized_approval"] = run("/decision", decision, expected=403)
     evidence["status_before_review"] = run(engineer_url)
     assert evidence["status_before_review"]["body"]["status"] == "pending_review"
+    task = {"case_id": engineer["id"], "topic": "repository", "complete": True}
+    evidence["progress_before_approval"] = run("/progress", task, expected=409)
     evidence["human_approval"] = run("/decision", decision, hr=True)
     approved = evidence["human_approval"]["body"]
     assert approved["status"] == "approved" and approved["email_status"] == "sent"
     assert run("/decision", decision, hr=True)["body"]["timeline"] == approved["timeline"]
+    evidence["task_completed"] = run("/progress", task)
+    assert "repository" in evidence["task_completed"]["body"]["completed_topics"]
+    assert run(engineer_url)["body"]["completed_topics"] == ["repository"]
+    assert run("/progress", task)["body"]["timeline"] == evidence["task_completed"]["body"]["timeline"]
+    evidence["task_reopened"] = run("/progress", {**task, "complete": False})
+    assert evidence["task_reopened"]["body"]["completed_topics"] == []
 
     inbox = args.mailpit + "/api/v1"
     for _ in range(8):

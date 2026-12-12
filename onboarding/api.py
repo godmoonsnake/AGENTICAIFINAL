@@ -38,6 +38,11 @@ class Question(BaseModel):
     question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=3, max_length=400)]
 
 
+class Progress(BaseModel):
+    topic: Annotated[str, StringConstraints(min_length=1, max_length=80)]
+    complete: bool
+
+
 def get_case(connection, case_id: UUID) -> dict:
     record = repository.read(connection, str(case_id))
     if record is None:
@@ -136,3 +141,25 @@ def decide(case_id: UUID, data: Decision, x_hr_key: Annotated[str | None, Header
 @app.post("/questions")
 def questions(data: Question):
     return answer(data.role, data.question)
+
+
+@app.post("/cases/{case_id}/progress")
+def update_progress(case_id: UUID, data: Progress):
+    with repository.database(write=True) as connection:
+        record = get_case(connection, case_id)
+        if record["status"] != "approved":
+            raise HTTPException(409, "Checklist tasks can be updated after HR approval.")
+        topics = {item["topic"] for item in record["checklist"]}
+        if data.topic not in topics:
+            raise HTTPException(404, "Checklist task not found.")
+        completed = set(record.get("completed_topics", []))
+        if (data.topic in completed) != data.complete:
+            if data.complete:
+                completed.add(data.topic)
+            else:
+                completed.remove(data.topic)
+            record["completed_topics"] = sorted(completed)
+            action = "item_completed" if data.complete else "item_reopened"
+            repository.log(record, action, topic=data.topic)
+            repository.save(connection, record)
+    return record

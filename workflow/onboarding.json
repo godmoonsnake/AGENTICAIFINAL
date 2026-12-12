@@ -252,6 +252,67 @@
         520,
         720
       ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "northstar/progress",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "636d8805-4547-4581-8566-000000000041",
+      "webhookId": "636d8805-4547-4581-8566-000000000049",
+      "name": "Update task progress",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        960
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'http://coordinator:8000/cases/' + encodeURIComponent($json.body.case_id || '') + '/progress' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 25000
+        }
+      },
+      "id": "636d8805-4547-4581-8566-000000000042",
+      "name": "API | Update task progress",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        960
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.body }}",
+        "options": {
+          "responseCode": "={{ $json.statusCode }}"
+        }
+      },
+      "id": "636d8805-4547-4581-8566-000000000043",
+      "name": "Return | Update task progress",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        520,
+        960
+      ]
     }
   ],
   "connections": {
@@ -337,6 +398,28 @@
         [
           {
             "node": "Return | Ask policy question",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update task progress": {
+      "main": [
+        [
+          {
+            "node": "API | Update task progress",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "API | Update task progress": {
+      "main": [
+        [
+          {
+            "node": "Return | Update task progress",
             "type": "main",
             "index": 0
           }

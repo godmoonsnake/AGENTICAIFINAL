@@ -21,6 +21,15 @@ services:
   it-agent:
     build: .
     command: ["uvicorn", "onboarding.it_agent:app", "--host", "0.0.0.0", "--port", "8001"]
+  dashboard:
+    build: .
+    command: ["uvicorn", "onboarding.dashboard:app", "--host", "0.0.0.0", "--port", "8080"]
+    environment:
+      WORKFLOW_URL: http://n8n:5678/webhook/northstar
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      - n8n
   n8n:
     image: n8nio/n8n:2.50.9
     entrypoint: ["/bin/sh", "/workflow/start.sh"]
