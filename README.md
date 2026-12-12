@@ -2,7 +2,7 @@
 
 Northstar Studio is a fictional employer. The assistant combines HR and IT policy excerpts into a cited checklist, flags contradictory or missing instructions, and waits for an explicit People Operations decision. Employees can also ask policy questions.
 
-The [`assignment-2` tag](https://github.com/godmoonsnake/AIGENTICAIFINALPROJECT/tree/assignment-2) preserves the working Assignment 2 baseline. The [`final-project` tag](https://github.com/godmoonsnake/AIGENTICAIFINALPROJECT/tree/final-project) extends that baseline with a browser dashboard, case lookup, an HR review screen, and persistent task completion. Both milestones were built and verified as part of this project.
+The [`assignment-2` tag](https://github.com/godmoonsnake/AGENTICAIFINAL/tree/assignment-2) preserves the working Assignment 2 baseline. The [`final-project` tag](https://github.com/godmoonsnake/AGENTICAIFINAL/tree/final-project) extends that baseline with a browser dashboard, case lookup, an HR review screen, and persistent task completion. Both milestones were built and verified as part of this project.
 
 ## Assignment 2 baseline
 
