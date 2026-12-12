@@ -1,0 +1,351 @@
+{
+  "id": "northstaronboard",
+  "name": "Northstar Employee Onboarding",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "northstar/intake",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "636d8805-4547-4581-8566-000000000001",
+      "webhookId": "636d8805-4547-4581-8566-000000000009",
+      "name": "Initiate onboarding",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://coordinator:8000/cases",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 25000
+        }
+      },
+      "id": "636d8805-4547-4581-8566-000000000002",
+      "name": "API | Initiate onboarding",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.body }}",
+        "options": {
+          "responseCode": "={{ $json.statusCode }}"
+        }
+      },
+      "id": "636d8805-4547-4581-8566-000000000003",
+      "name": "Return | Initiate onboarding",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "northstar/status",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "636d8805-4547-4581-8566-000000000011",
+      "webhookId": "636d8805-4547-4581-8566-000000000019",
+      "name": "Track checklist",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'http://coordinator:8000/cases/' + encodeURIComponent($json.query.id || '') }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 25000
+        }
+      },
+      "id": "636d8805-4547-4581-8566-000000000012",
+      "name": "API | Track checklist",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.body }}",
+        "options": {
+          "responseCode": "={{ $json.statusCode }}"
+        }
+      },
+      "id": "636d8805-4547-4581-8566-000000000013",
+      "name": "Return | Track checklist",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        520,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "northstar/decision",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "636d8805-4547-4581-8566-000000000021",
+      "webhookId": "636d8805-4547-4581-8566-000000000029",
+      "name": "Record HR decision",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'http://coordinator:8000/cases/' + encodeURIComponent($json.body.case_id || '') + '/decision' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-HR-Key",
+              "value": "={{ $json.headers['x-hr-key'] || '' }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 25000
+        }
+      },
+      "id": "636d8805-4547-4581-8566-000000000022",
+      "name": "API | Record HR decision",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.body }}",
+        "options": {
+          "responseCode": "={{ $json.statusCode }}"
+        }
+      },
+      "id": "636d8805-4547-4581-8566-000000000023",
+      "name": "Return | Record HR decision",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        520,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "northstar/questions",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "636d8805-4547-4581-8566-000000000031",
+      "webhookId": "636d8805-4547-4581-8566-000000000039",
+      "name": "Ask policy question",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        720
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://coordinator:8000/questions",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 25000
+        }
+      },
+      "id": "636d8805-4547-4581-8566-000000000032",
+      "name": "API | Ask policy question",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        720
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.body }}",
+        "options": {
+          "responseCode": "={{ $json.statusCode }}"
+        }
+      },
+      "id": "636d8805-4547-4581-8566-000000000033",
+      "name": "Return | Ask policy question",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        520,
+        720
+      ]
+    }
+  ],
+  "connections": {
+    "Initiate onboarding": {
+      "main": [
+        [
+          {
+            "node": "API | Initiate onboarding",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "API | Initiate onboarding": {
+      "main": [
+        [
+          {
+            "node": "Return | Initiate onboarding",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Track checklist": {
+      "main": [
+        [
+          {
+            "node": "API | Track checklist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "API | Track checklist": {
+      "main": [
+        [
+          {
+            "node": "Return | Track checklist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record HR decision": {
+      "main": [
+        [
+          {
+            "node": "API | Record HR decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "API | Record HR decision": {
+      "main": [
+        [
+          {
+            "node": "Return | Record HR decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask policy question": {
+      "main": [
+        [
+          {
+            "node": "API | Ask policy question",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "API | Ask policy question": {
+      "main": [
+        [
+          {
+            "node": "Return | Ask policy question",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "60c74ba8-ab5e-4a99-8d43-ae84651c7de9"
+}

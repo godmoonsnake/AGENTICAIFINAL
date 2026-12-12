@@ -1,0 +1,57 @@
+name: northstar-onboarding
+services:
+  coordinator:
+    build: .
+    environment:
+      IT_AGENT_URL: http://it-agent:8001
+      ONBOARDING_DB: /data/onboarding.db
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      HR_REVIEW_KEY: ${HR_REVIEW_KEY:?Set HR_REVIEW_KEY in .env}
+    volumes:
+      - case_data:/data
+    depends_on:
+      - it-agent
+      - mailpit
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 10
+  it-agent:
+    build: .
+    command: ["uvicorn", "onboarding.it_agent:app", "--host", "0.0.0.0", "--port", "8001"]
+  n8n:
+    image: n8nio/n8n:2.50.9
+    entrypoint: ["/bin/sh", "/workflow/start.sh"]
+    environment:
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+      GENERIC_TIMEZONE: Asia/Kolkata
+      N8N_SECURE_COOKIE: "false"
+      N8N_UNVERIFIED_PACKAGES_ENABLED: "false"
+      EXECUTIONS_DATA_SAVE_ON_SUCCESS: none
+      EXECUTIONS_DATA_SAVE_ON_ERROR: none
+      EXECUTIONS_DATA_SAVE_MANUAL_EXECUTIONS: "false"
+      N8N_LOG_LEVEL: warn
+    ports:
+      - "127.0.0.1:5678:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./workflow:/workflow:ro
+    depends_on:
+      coordinator:
+        condition: service_healthy
+  mailpit:
+    image: axllent/mailpit:v1.27.8
+    environment:
+      MP_DATABASE: /data/mailpit.db
+    ports:
+      - "127.0.0.1:8025:8025"
+    volumes:
+      - mail_data:/data
+volumes:
+  case_data:
+  n8n_data:
+  mail_data:

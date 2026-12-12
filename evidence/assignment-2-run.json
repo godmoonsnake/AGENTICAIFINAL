@@ -1,0 +1,1467 @@
+{
+  "captured_at": "2026-12-13T00:19:13+05:30",
+  "workflow_base": "http://127.0.0.1:5678/webhook/northstar",
+  "engineer_draft": {
+    "http_status": 200,
+    "body": {
+      "id": "2a94d2ce-b1d1-48a5-9e80-3d4523b3a64b",
+      "name": "Maya Shah",
+      "email": "maya.shah@northstar.example",
+      "role": "Software Engineer",
+      "start_date": "2026-12-13",
+      "checklist": [
+        {
+          "topic": "device",
+          "label": "Managed laptop",
+          "instruction": "Collect your managed laptop from the service desk and complete the device enrollment prompt on your first day.",
+          "sources": [
+            {
+              "citation": "IT-05",
+              "document": "policies/it.md",
+              "section": "Managed laptop",
+              "instruction": "Collect your managed laptop from the service desk and complete the device enrollment prompt on your first day.",
+              "topic": "device",
+              "agent": "IT",
+              "roles": [
+                "all"
+              ],
+              "keywords": "laptop,computer,device,equipment",
+              "value": null
+            }
+          ]
+        },
+        {
+          "topic": "engineering-training",
+          "label": "Engineer safety training",
+          "instruction": "Complete secure coding training within your first ten working days.",
+          "sources": [
+            {
+              "citation": "HR-05",
+              "document": "policies/hr.md",
+              "section": "Engineer safety training",
+              "instruction": "Complete secure coding training within your first ten working days.",
+              "topic": "engineering-training",
+              "agent": "HR",
+              "roles": [
+                "Software Engineer"
+              ],
+              "keywords": "security,training,secure,coding",
+              "value": null
+            }
+          ]
+        },
+        {
+          "topic": "identity",
+          "label": "Identity and multi-factor authentication",
+          "instruction": "Activate your Northstar account using the IT invitation and enroll an authenticator app before accessing work tools.",
+          "sources": [
+            {
+              "citation": "IT-01",
+              "document": "policies/it.md",
+              "section": "Identity and multi-factor authentication",
+              "instruction": "Activate your Northstar account using the IT invitation and enroll an authenticator app before accessing work tools.",
+              "topic": "identity",
+              "agent": "IT",
+              "roles": [
+                "all"
+              ],
+              "keywords": "account,mfa,2fa,login,password,sign",
+              "value": null
+            }
+          ]
+        },
+        {
+          "topic": "orientation",
+          "label": "Orientation",
+          "instruction": "Attend People Operations orientation on your first morning. Ask your coordinator for the calendar invite.",
+          "sources": [
+            {
+              "citation": "HR-02",
+              "document": "policies/hr.md",
+              "section": "Orientation",
+              "instruction": "Attend People Operations orientation on your first morning. Ask your coordinator for the calendar invite.",
+              "topic": "orientation",
+              "agent": "HR",
+              "roles": [
+                "all"
+              ],
+              "keywords": "induction,welcome,calendar,training",
+              "value": null
+            }
+          ]
+        },
+        {
+          "topic": "paperwork",
+          "label": "Employment paperwork",
+          "instruction": "Submit your signed offer and tax declaration to People Operations before your start date.",
+          "sources": [
+            {
+              "citation": "HR-01",
+              "document": "policies/hr.md",
+              "section": "Employment paperwork",
+              "instruction": "Submit your signed offer and tax declaration to People Operations before your start date.",
+              "topic": "paperwork",
+              "agent": "HR",
+              "roles": [
+                "all"
+              ],
+              "keywords": "documents,tax,contract,forms,payroll",
+              "value": null
+            }
+          ]
+        },
+        {
+          "topic": "repository",
+          "label": "Engineering repository access",
+          "instruction": "Request membership in the Engineering Git organization. Have your team lead approve access to the repository you need.",
+          "sources": [
+            {
+              "citation": "IT-02",
+              "document": "policies/it.md",
+              "section": "Engineering repository access",
+              "instruction": "Request membership in the Engineering Git organization. Have your team lead approve access to the repository you need.",
+              "topic": "repository",
+              "agent": "IT",
+              "roles": [
+                "Software Engineer"
+              ],
+              "keywords": "git,github,code,repo,repository",
+              "value": null
+            }
+          ]
+        }
+      ],
+      "issues": [],
+      "collaboration": {
+        "coordinator": "Onboarding Coordinator",
+        "hr": {
+          "agent": "HR Specialist",
+          "citations": [
+            "HR-01",
+            "HR-02",
+            "HR-05"
+          ]
+        },
+        "it": {
+          "card": {
+            "name": "IT Specialist",
+            "description": "Retrieves role-specific IT setup and access instructions from Northstar guides.",
+            "url": "http://it-agent:8001/a2a",
+            "preferredTransport": "JSONRPC",
+            "protocolVersion": "0.3.0",
+            "version": "1.0.0",
+            "capabilities": {
+              "streaming": false,
+              "pushNotifications": false
+            },
+            "defaultInputModes": [
+              "application/json"
+            ],
+            "defaultOutputModes": [
+              "application/json"
+            ],
+            "skills": [
+              {
+                "id": "retrieve-it-requirements",
+                "name": "Retrieve IT requirements",
+                "description": "Finds cited IT tasks for a supported role.",
+                "tags": [
+                  "onboarding",
+                  "retrieval"
+                ]
+              }
+            ]
+          },
+          "request": {
+            "jsonrpc": "2.0",
+            "id": "6efe7d21-e667-46db-97fe-8f7d8729bc5d",
+            "method": "message/send",
+            "params": {
+              "message": {
+                "kind": "message",
+                "role": "user",
+                "messageId": "ec684923-1d1f-4460-8146-89b4eb60f536",
+                "parts": [
+                  {
+                    "kind": "data",
+                    "data": {
+                      "intent": "retrieve-it-requirements",
+                      "role": "Software Engineer"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": "6efe7d21-e667-46db-97fe-8f7d8729bc5d",
+            "result": {
+              "kind": "message",
+              "role": "agent",
+              "messageId": "a01c5ac4-1fa7-477f-ad1c-1ca1e2a3793a",
+              "parts": [
+                {
+                  "kind": "data",
+                  "data": {
+                    "requirements": [
+                      {
+                        "citation": "IT-01",
+                        "document": "policies/it.md",
+                        "section": "Identity and multi-factor authentication",
+                        "instruction": "Activate your Northstar account using the IT invitation and enroll an authenticator app before accessing work tools.",
+                        "topic": "identity",
+                        "agent": "IT",
+                        "roles": [
+                          "all"
+                        ],
+                        "keywords": "account,mfa,2fa,login,password,sign",
+                        "value": null
+                      },
+                      {
+                        "citation": "IT-02",
+                        "document": "policies/it.md",
+                        "section": "Engineering repository access",
+                        "instruction": "Request membership in the Engineering Git organization. Have your team lead approve access to the repository you need.",
+                        "topic": "repository",
+                        "agent": "IT",
+                        "roles": [
+                          "Software Engineer"
+                        ],
+                        "keywords": "git,github,code,repo,repository",
+                        "value": null
+                      },
+                      {
+                        "citation": "IT-05",
+                        "document": "policies/it.md",
+                        "section": "Managed laptop",
+                        "instruction": "Collect your managed laptop from the service desk and complete the device enrollment prompt on your first day.",
+                        "topic": "device",
+                        "agent": "IT",
+                        "roles": [
+                          "all"
+                        ],
+                        "keywords": "laptop,computer,device,equipment",
+                        "value": null
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "status": "pending_review",
+      "timeline": [
+        {
+          "at": "2026-12-12T18:49:13+00:00",
+          "event": "draft_created"
+        }
+      ],
+      "decision": null,
+      "email_status": "not_sent"
+    }
+  },
+  "unauthorized_approval": {
+    "http_status": 403,
+    "body": {
+      "detail": "A valid HR review key is required."
+    }
+  },
+  "status_before_review": {
+    "http_status": 200,
+    "body": {
+      "id": "2a94d2ce-b1d1-48a5-9e80-3d4523b3a64b",
+      "name": "Maya Shah",
+      "email": "maya.shah@northstar.example",
+      "role": "Software Engineer",
+      "start_date": "2026-12-13",
+      "checklist": [
+        {
+          "topic": "device",
+          "label": "Managed laptop",
+          "instruction": "Collect your managed laptop from the service desk and complete the device enrollment prompt on your first day.",
+          "sources": [
+            {
+              "citation": "IT-05",
+              "document": "policies/it.md",
+              "section": "Managed laptop",
+              "instruction": "Collect your managed laptop from the service desk and complete the device enrollment prompt on your first day.",
+              "topic": "device",
+              "agent": "IT",
+              "roles": [
+                "all"
+              ],
+              "keywords": "laptop,computer,device,equipment",
+              "value": null
+            }
+          ]
+        },
+        {
+          "topic": "engineering-training",
+          "label": "Engineer safety training",
+          "instruction": "Complete secure coding training within your first ten working days.",
+          "sources": [
+            {
+              "citation": "HR-05",
+              "document": "policies/hr.md",
+              "section": "Engineer safety training",
+              "instruction": "Complete secure coding training within your first ten working days.",
+              "topic": "engineering-training",
+              "agent": "HR",
+              "roles": [
+                "Software Engineer"
+              ],
+              "keywords": "security,training,secure,coding",
+              "value": null
+            }
+          ]
+        },
+        {
+          "topic": "identity",
+          "label": "Identity and multi-factor authentication",
+          "instruction": "Activate your Northstar account using the IT invitation and enroll an authenticator app before accessing work tools.",
+          "sources": [
+            {
+              "citation": "IT-01",
+              "document": "policies/it.md",
+              "section": "Identity and multi-factor authentication",
+              "instruction": "Activate your Northstar account using the IT invitation and enroll an authenticator app before accessing work tools.",
+              "topic": "identity",
+              "agent": "IT",
+              "roles": [
+                "all"
+              ],
+              "keywords": "account,mfa,2fa,login,password,sign",
+              "value": null
+            }
+          ]
+        },
+        {
+          "topic": "orientation",
+          "label": "Orientation",
+          "instruction": "Attend People Operations orientation on your first morning. Ask your coordinator for the calendar invite.",
+          "sources": [
+            {
+              "citation": "HR-02",
+              "document": "policies/hr.md",
+              "section": "Orientation",
+              "instruction": "Attend People Operations orientation on your first morning. Ask your coordinator for the calendar invite.",
+              "topic": "orientation",
+              "agent": "HR",
+              "roles": [
+                "all"
+              ],
+              "keywords": "induction,welcome,calendar,training",
+              "value": null
+            }
+          ]
+        },
+        {
+          "topic": "paperwork",
+          "label": "Employment paperwork",
+          "instruction": "Submit your signed offer and tax declaration to People Operations before your start date.",
+          "sources": [
+            {
+              "citation": "HR-01",
+              "document": "policies/hr.md",
+              "section": "Employment paperwork",
+              "instruction": "Submit your signed offer and tax declaration to People Operations before your start date.",
+              "topic": "paperwork",
+              "agent": "HR",
+              "roles": [
+                "all"
+              ],
+              "keywords": "documents,tax,contract,forms,payroll",
+              "value": null
+            }
+          ]
+        },
+        {
+          "topic": "repository",
+          "label": "Engineering repository access",
+          "instruction": "Request membership in the Engineering Git organization. Have your team lead approve access to the repository you need.",
+          "sources": [
+            {
+              "citation": "IT-02",
+              "document": "policies/it.md",
+              "section": "Engineering repository access",
+              "instruction": "Request membership in the Engineering Git organization. Have your team lead approve access to the repository you need.",
+              "topic": "repository",
+              "agent": "IT",
+              "roles": [
+                "Software Engineer"
+              ],
+              "keywords": "git,github,code,repo,repository",
+              "value": null
+            }
+          ]
+        }
+      ],
+      "issues": [],
+      "collaboration": {
+        "coordinator": "Onboarding Coordinator",
+        "hr": {
+          "agent": "HR Specialist",
+          "citations": [
+            "HR-01",
+            "HR-02",
+            "HR-05"
+          ]
+        },
+        "it": {
+          "card": {
+            "name": "IT Specialist",
+            "description": "Retrieves role-specific IT setup and access instructions from Northstar guides.",
+            "url": "http://it-agent:8001/a2a",
+            "preferredTransport": "JSONRPC",
+            "protocolVersion": "0.3.0",
+            "version": "1.0.0",
+            "capabilities": {
+              "streaming": false,
+              "pushNotifications": false
+            },
+            "defaultInputModes": [
+              "application/json"
+            ],
+            "defaultOutputModes": [
+              "application/json"
+            ],
+            "skills": [
+              {
+                "id": "retrieve-it-requirements",
+                "name": "Retrieve IT requirements",
+                "description": "Finds cited IT tasks for a supported role.",
+                "tags": [
+                  "onboarding",
+                  "retrieval"
+                ]
+              }
+            ]
+          },
+          "request": {
+            "jsonrpc": "2.0",
+            "id": "6efe7d21-e667-46db-97fe-8f7d8729bc5d",
+            "method": "message/send",
+            "params": {
+              "message": {
+                "kind": "message",
+                "role": "user",
+                "messageId": "ec684923-1d1f-4460-8146-89b4eb60f536",
+                "parts": [
+                  {
+                    "kind": "data",
+                    "data": {
+                      "intent": "retrieve-it-requirements",
+                      "role": "Software Engineer"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": "6efe7d21-e667-46db-97fe-8f7d8729bc5d",
+            "result": {
+              "kind": "message",
+              "role": "agent",
+              "messageId": "a01c5ac4-1fa7-477f-ad1c-1ca1e2a3793a",
+              "parts": [
+                {
+                  "kind": "data",
+                  "data": {
+                    "requirements": [
+                      {
+                        "citation": "IT-01",
+                        "document": "policies/it.md",
+                        "section": "Identity and multi-factor authentication",
+                        "instruction": "Activate your Northstar account using the IT invitation and enroll an authenticator app before accessing work tools.",
+                        "topic": "identity",
+                        "agent": "IT",
+                        "roles": [
+                          "all"
+                        ],
+                        "keywords": "account,mfa,2fa,login,password,sign",
+                        "value": null
+                      },
+                      {
+                        "citation": "IT-02",
+                        "document": "policies/it.md",
+                        "section": "Engineering repository access",
+                        "instruction": "Request membership in the Engineering Git organization. Have your team lead approve access to the repository you need.",
+                        "topic": "repository",
+                        "agent": "IT",
+                        "roles": [
+                          "Software Engineer"
+                        ],
+                        "keywords": "git,github,code,repo,repository",
+                        "value": null
+                      },
+                      {
+                        "citation": "IT-05",
+                        "document": "policies/it.md",
+                        "section": "Managed laptop",
+                        "instruction": "Collect your managed laptop from the service desk and complete the device enrollment prompt on your first day.",
+                        "topic": "device",
+                        "agent": "IT",
+                        "roles": [
+                          "all"
+                        ],
+                        "keywords": "laptop,computer,device,equipment",
+                        "value": null
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "status": "pending_review",
+      "timeline": [
+        {
+          "at": "2026-12-12T18:49:13+00:00",
+          "event": "draft_created"
+        }
+      ],
+      "decision": null,
+      "email_status": "not_sent"
+    }
+  },
+  "human_approval": {
+    "http_status": 200,
+    "body": {
+      "id": "2a94d2ce-b1d1-48a5-9e80-3d4523b3a64b",
+      "name": "Maya Shah",
+      "email": "maya.shah@northstar.example",
+      "role": "Software Engineer",
+      "start_date": "2026-12-13",
+      "checklist": [
+        {
+          "topic": "device",
+          "label": "Managed laptop",
+          "instruction": "Collect your managed laptop from the service desk and complete the device enrollment prompt on your first day.",
+          "sources": [
+            {
+              "citation": "IT-05",
+              "document": "policies/it.md",
+              "section": "Managed laptop",
+              "instruction": "Collect your managed laptop from the service desk and complete the device enrollment prompt on your first day.",
+              "topic": "device",
+              "agent": "IT",
+              "roles": [
+                "all"
+              ],
+              "keywords": "laptop,computer,device,equipment",
+              "value": null
+            }
+          ]
+        },
+        {
+          "topic": "engineering-training",
+          "label": "Engineer safety training",
+          "instruction": "Complete secure coding training within your first ten working days.",
+          "sources": [
+            {
+              "citation": "HR-05",
+              "document": "policies/hr.md",
+              "section": "Engineer safety training",
+              "instruction": "Complete secure coding training within your first ten working days.",
+              "topic": "engineering-training",
+              "agent": "HR",
+              "roles": [
+                "Software Engineer"
+              ],
+              "keywords": "security,training,secure,coding",
+              "value": null
+            }
+          ]
+        },
+        {
+          "topic": "identity",
+          "label": "Identity and multi-factor authentication",
+          "instruction": "Activate your Northstar account using the IT invitation and enroll an authenticator app before accessing work tools.",
+          "sources": [
+            {
+              "citation": "IT-01",
+              "document": "policies/it.md",
+              "section": "Identity and multi-factor authentication",
+              "instruction": "Activate your Northstar account using the IT invitation and enroll an authenticator app before accessing work tools.",
+              "topic": "identity",
+              "agent": "IT",
+              "roles": [
+                "all"
+              ],
+              "keywords": "account,mfa,2fa,login,password,sign",
+              "value": null
+            }
+          ]
+        },
+        {
+          "topic": "orientation",
+          "label": "Orientation",
+          "instruction": "Attend People Operations orientation on your first morning. Ask your coordinator for the calendar invite.",
+          "sources": [
+            {
+              "citation": "HR-02",
+              "document": "policies/hr.md",
+              "section": "Orientation",
+              "instruction": "Attend People Operations orientation on your first morning. Ask your coordinator for the calendar invite.",
+              "topic": "orientation",
+              "agent": "HR",
+              "roles": [
+                "all"
+              ],
+              "keywords": "induction,welcome,calendar,training",
+              "value": null
+            }
+          ]
+        },
+        {
+          "topic": "paperwork",
+          "label": "Employment paperwork",
+          "instruction": "Submit your signed offer and tax declaration to People Operations before your start date.",
+          "sources": [
+            {
+              "citation": "HR-01",
+              "document": "policies/hr.md",
+              "section": "Employment paperwork",
+              "instruction": "Submit your signed offer and tax declaration to People Operations before your start date.",
+              "topic": "paperwork",
+              "agent": "HR",
+              "roles": [
+                "all"
+              ],
+              "keywords": "documents,tax,contract,forms,payroll",
+              "value": null
+            }
+          ]
+        },
+        {
+          "topic": "repository",
+          "label": "Engineering repository access",
+          "instruction": "Request membership in the Engineering Git organization. Have your team lead approve access to the repository you need.",
+          "sources": [
+            {
+              "citation": "IT-02",
+              "document": "policies/it.md",
+              "section": "Engineering repository access",
+              "instruction": "Request membership in the Engineering Git organization. Have your team lead approve access to the repository you need.",
+              "topic": "repository",
+              "agent": "IT",
+              "roles": [
+                "Software Engineer"
+              ],
+              "keywords": "git,github,code,repo,repository",
+              "value": null
+            }
+          ]
+        }
+      ],
+      "issues": [],
+      "collaboration": {
+        "coordinator": "Onboarding Coordinator",
+        "hr": {
+          "agent": "HR Specialist",
+          "citations": [
+            "HR-01",
+            "HR-02",
+            "HR-05"
+          ]
+        },
+        "it": {
+          "card": {
+            "name": "IT Specialist",
+            "description": "Retrieves role-specific IT setup and access instructions from Northstar guides.",
+            "url": "http://it-agent:8001/a2a",
+            "preferredTransport": "JSONRPC",
+            "protocolVersion": "0.3.0",
+            "version": "1.0.0",
+            "capabilities": {
+              "streaming": false,
+              "pushNotifications": false
+            },
+            "defaultInputModes": [
+              "application/json"
+            ],
+            "defaultOutputModes": [
+              "application/json"
+            ],
+            "skills": [
+              {
+                "id": "retrieve-it-requirements",
+                "name": "Retrieve IT requirements",
+                "description": "Finds cited IT tasks for a supported role.",
+                "tags": [
+                  "onboarding",
+                  "retrieval"
+                ]
+              }
+            ]
+          },
+          "request": {
+            "jsonrpc": "2.0",
+            "id": "6efe7d21-e667-46db-97fe-8f7d8729bc5d",
+            "method": "message/send",
+            "params": {
+              "message": {
+                "kind": "message",
+                "role": "user",
+                "messageId": "ec684923-1d1f-4460-8146-89b4eb60f536",
+                "parts": [
+                  {
+                    "kind": "data",
+                    "data": {
+                      "intent": "retrieve-it-requirements",
+                      "role": "Software Engineer"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": "6efe7d21-e667-46db-97fe-8f7d8729bc5d",
+            "result": {
+              "kind": "message",
+              "role": "agent",
+              "messageId": "a01c5ac4-1fa7-477f-ad1c-1ca1e2a3793a",
+              "parts": [
+                {
+                  "kind": "data",
+                  "data": {
+                    "requirements": [
+                      {
+                        "citation": "IT-01",
+                        "document": "policies/it.md",
+                        "section": "Identity and multi-factor authentication",
+                        "instruction": "Activate your Northstar account using the IT invitation and enroll an authenticator app before accessing work tools.",
+                        "topic": "identity",
+                        "agent": "IT",
+                        "roles": [
+                          "all"
+                        ],
+                        "keywords": "account,mfa,2fa,login,password,sign",
+                        "value": null
+                      },
+                      {
+                        "citation": "IT-02",
+                        "document": "policies/it.md",
+                        "section": "Engineering repository access",
+                        "instruction": "Request membership in the Engineering Git organization. Have your team lead approve access to the repository you need.",
+                        "topic": "repository",
+                        "agent": "IT",
+                        "roles": [
+                          "Software Engineer"
+                        ],
+                        "keywords": "git,github,code,repo,repository",
+                        "value": null
+                      },
+                      {
+                        "citation": "IT-05",
+                        "document": "policies/it.md",
+                        "section": "Managed laptop",
+                        "instruction": "Collect your managed laptop from the service desk and complete the device enrollment prompt on your first day.",
+                        "topic": "device",
+                        "agent": "IT",
+                        "roles": [
+                          "all"
+                        ],
+                        "keywords": "laptop,computer,device,equipment",
+                        "value": null
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "status": "approved",
+      "timeline": [
+        {
+          "at": "2026-12-12T18:49:13+00:00",
+          "event": "draft_created"
+        },
+        {
+          "at": "2026-12-12T18:49:13+00:00",
+          "event": "hr_approved",
+          "reviewer": "Taylor HR",
+          "note": "Verified HR and IT citations for this demo."
+        },
+        {
+          "at": "2026-12-12T18:49:13+00:00",
+          "event": "email_sent"
+        }
+      ],
+      "decision": {
+        "reviewer": "Taylor HR",
+        "decision": "approve",
+        "note": "Verified HR and IT citations for this demo."
+      },
+      "email_status": "sent"
+    }
+  },
+  "received_email": {
+    "http_status": 200,
+    "body": {
+      "ID": "VGWosMyZFMzezbyhd5M4NP",
+      "MessageID": "2a94d2ce-b1d1-48a5-9e80-3d4523b3a64b@northstar.example",
+      "From": {
+        "Name": "",
+        "Address": "onboarding@northstar.example"
+      },
+      "To": [
+        {
+          "Name": "",
+          "Address": "maya.shah@northstar.example"
+        }
+      ],
+      "Cc": [],
+      "Bcc": [],
+      "ReplyTo": [],
+      "ReturnPath": "onboarding@northstar.example",
+      "Subject": "Your approved onboarding checklist | Software Engineer",
+      "ListUnsubscribe": {
+        "Header": "",
+        "Links": [],
+        "Errors": "",
+        "HeaderPost": ""
+      },
+      "Date": "2026-12-12T18:49:13.687Z",
+      "Tags": [],
+      "Username": "",
+      "Text": "Hi Maya Shah,\r\n\r\nPeople Operations approved your Software Engineer onboarding checklist.\r\nStart date: 2026-12-13\r\nReference: 2a94d2ce-b1d1-48a5-9e80-3d4523b3a64b\r\n\r\n- Managed laptop: Collect your managed laptop from the service desk and complete the device enrollment prompt on your first day. [IT-05]\r\n- Engineer safety training: Complete secure coding training within your first ten working days. [HR-05]\r\n- Identity and multi-factor authentication: Activate your Northstar account using the IT invitation and enroll an authenticator app before accessing work tools. [IT-01]\r\n- Orientation: Attend People Operations orientation on your first morning. Ask your coordinator for the calendar invite. [HR-02]\r\n- Employment paperwork: Submit your signed offer and tax declaration to People Operations before your start date. [HR-01]\r\n- Engineering repository access: Request membership in the Engineering Git organization. Have your team lead approve access to the repository you need. [IT-02]\r\n\r\nNorthstar People Operations\r\n",
+      "HTML": "",
+      "Size": 1641,
+      "Inline": [],
+      "Attachments": []
+    }
+  },
+  "contractor_draft": {
+    "http_status": 200,
+    "body": {
+      "id": "a1163f61-3d1c-406a-b94d-ea07e11227ca",
+      "name": "Sam Ortiz",
+      "email": "sam.ortiz@northstar.example",
+      "role": "Contractor",
+      "start_date": "2026-12-13",
+      "checklist": [
+        {
+          "topic": "device",
+          "label": "Managed laptop",
+          "instruction": "Collect your managed laptop from the service desk and complete the device enrollment prompt on your first day.",
+          "sources": [
+            {
+              "citation": "IT-05",
+              "document": "policies/it.md",
+              "section": "Managed laptop",
+              "instruction": "Collect your managed laptop from the service desk and complete the device enrollment prompt on your first day.",
+              "topic": "device",
+              "agent": "IT",
+              "roles": [
+                "all"
+              ],
+              "keywords": "laptop,computer,device,equipment",
+              "value": null
+            }
+          ]
+        },
+        {
+          "topic": "identity",
+          "label": "Identity and multi-factor authentication",
+          "instruction": "Activate your Northstar account using the IT invitation and enroll an authenticator app before accessing work tools.",
+          "sources": [
+            {
+              "citation": "IT-01",
+              "document": "policies/it.md",
+              "section": "Identity and multi-factor authentication",
+              "instruction": "Activate your Northstar account using the IT invitation and enroll an authenticator app before accessing work tools.",
+              "topic": "identity",
+              "agent": "IT",
+              "roles": [
+                "all"
+              ],
+              "keywords": "account,mfa,2fa,login,password,sign",
+              "value": null
+            }
+          ]
+        },
+        {
+          "topic": "orientation",
+          "label": "Orientation",
+          "instruction": "Attend People Operations orientation on your first morning. Ask your coordinator for the calendar invite.",
+          "sources": [
+            {
+              "citation": "HR-02",
+              "document": "policies/hr.md",
+              "section": "Orientation",
+              "instruction": "Attend People Operations orientation on your first morning. Ask your coordinator for the calendar invite.",
+              "topic": "orientation",
+              "agent": "HR",
+              "roles": [
+                "all"
+              ],
+              "keywords": "induction,welcome,calendar,training",
+              "value": null
+            }
+          ]
+        },
+        {
+          "topic": "paperwork",
+          "label": "Employment paperwork",
+          "instruction": "Submit your signed offer and tax declaration to People Operations before your start date.",
+          "sources": [
+            {
+              "citation": "HR-01",
+              "document": "policies/hr.md",
+              "section": "Employment paperwork",
+              "instruction": "Submit your signed offer and tax declaration to People Operations before your start date.",
+              "topic": "paperwork",
+              "agent": "HR",
+              "roles": [
+                "all"
+              ],
+              "keywords": "documents,tax,contract,forms,payroll",
+              "value": null
+            }
+          ]
+        }
+      ],
+      "issues": [
+        {
+          "topic": "sponsor",
+          "label": "Contract sponsor and access expiry",
+          "type": "missing",
+          "sources": []
+        },
+        {
+          "topic": "vpn",
+          "label": "VPN access",
+          "type": "conflict",
+          "sources": [
+            {
+              "citation": "HR-04",
+              "document": "policies/hr.md",
+              "section": "Contractor network access",
+              "instruction": "Contractors must not receive VPN access. Use the supervised workspace on site.",
+              "topic": "vpn",
+              "agent": "HR",
+              "roles": [
+                "Contractor"
+              ],
+              "keywords": "network,vpn,remote,access",
+              "value": "denied"
+            },
+            {
+              "citation": "IT-04",
+              "document": "policies/it.md",
+              "section": "Contractor VPN setup",
+              "instruction": "Contractors must activate the company VPN on day one to connect to project resources.",
+              "topic": "vpn",
+              "agent": "IT",
+              "roles": [
+                "Contractor"
+              ],
+              "keywords": "network,vpn,remote,access",
+              "value": "required"
+            }
+          ]
+        }
+      ],
+      "collaboration": {
+        "coordinator": "Onboarding Coordinator",
+        "hr": {
+          "agent": "HR Specialist",
+          "citations": [
+            "HR-01",
+            "HR-02",
+            "HR-04"
+          ]
+        },
+        "it": {
+          "card": {
+            "name": "IT Specialist",
+            "description": "Retrieves role-specific IT setup and access instructions from Northstar guides.",
+            "url": "http://it-agent:8001/a2a",
+            "preferredTransport": "JSONRPC",
+            "protocolVersion": "0.3.0",
+            "version": "1.0.0",
+            "capabilities": {
+              "streaming": false,
+              "pushNotifications": false
+            },
+            "defaultInputModes": [
+              "application/json"
+            ],
+            "defaultOutputModes": [
+              "application/json"
+            ],
+            "skills": [
+              {
+                "id": "retrieve-it-requirements",
+                "name": "Retrieve IT requirements",
+                "description": "Finds cited IT tasks for a supported role.",
+                "tags": [
+                  "onboarding",
+                  "retrieval"
+                ]
+              }
+            ]
+          },
+          "request": {
+            "jsonrpc": "2.0",
+            "id": "ae4ab579-9735-493d-999d-d3bb2f4306b1",
+            "method": "message/send",
+            "params": {
+              "message": {
+                "kind": "message",
+                "role": "user",
+                "messageId": "269bcc38-f4e7-4192-8a5b-dd68bc6b1298",
+                "parts": [
+                  {
+                    "kind": "data",
+                    "data": {
+                      "intent": "retrieve-it-requirements",
+                      "role": "Contractor"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": "ae4ab579-9735-493d-999d-d3bb2f4306b1",
+            "result": {
+              "kind": "message",
+              "role": "agent",
+              "messageId": "dacdc431-9b8b-4183-b444-cdea97230207",
+              "parts": [
+                {
+                  "kind": "data",
+                  "data": {
+                    "requirements": [
+                      {
+                        "citation": "IT-01",
+                        "document": "policies/it.md",
+                        "section": "Identity and multi-factor authentication",
+                        "instruction": "Activate your Northstar account using the IT invitation and enroll an authenticator app before accessing work tools.",
+                        "topic": "identity",
+                        "agent": "IT",
+                        "roles": [
+                          "all"
+                        ],
+                        "keywords": "account,mfa,2fa,login,password,sign",
+                        "value": null
+                      },
+                      {
+                        "citation": "IT-04",
+                        "document": "policies/it.md",
+                        "section": "Contractor VPN setup",
+                        "instruction": "Contractors must activate the company VPN on day one to connect to project resources.",
+                        "topic": "vpn",
+                        "agent": "IT",
+                        "roles": [
+                          "Contractor"
+                        ],
+                        "keywords": "network,vpn,remote,access",
+                        "value": "required"
+                      },
+                      {
+                        "citation": "IT-05",
+                        "document": "policies/it.md",
+                        "section": "Managed laptop",
+                        "instruction": "Collect your managed laptop from the service desk and complete the device enrollment prompt on your first day.",
+                        "topic": "device",
+                        "agent": "IT",
+                        "roles": [
+                          "all"
+                        ],
+                        "keywords": "laptop,computer,device,equipment",
+                        "value": null
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "status": "pending_review",
+      "timeline": [
+        {
+          "at": "2026-12-12T18:49:13+00:00",
+          "event": "draft_created"
+        },
+        {
+          "at": "2026-12-12T18:49:13+00:00",
+          "event": "issues_flagged",
+          "topics": [
+            "sponsor",
+            "vpn"
+          ]
+        }
+      ],
+      "decision": null,
+      "email_status": "not_sent"
+    }
+  },
+  "blocked_approval": {
+    "http_status": 409,
+    "body": {
+      "detail": "Resolve the source policies and create a new draft before approval."
+    }
+  },
+  "human_rejection": {
+    "http_status": 200,
+    "body": {
+      "id": "a1163f61-3d1c-406a-b94d-ea07e11227ca",
+      "name": "Sam Ortiz",
+      "email": "sam.ortiz@northstar.example",
+      "role": "Contractor",
+      "start_date": "2026-12-13",
+      "checklist": [
+        {
+          "topic": "device",
+          "label": "Managed laptop",
+          "instruction": "Collect your managed laptop from the service desk and complete the device enrollment prompt on your first day.",
+          "sources": [
+            {
+              "citation": "IT-05",
+              "document": "policies/it.md",
+              "section": "Managed laptop",
+              "instruction": "Collect your managed laptop from the service desk and complete the device enrollment prompt on your first day.",
+              "topic": "device",
+              "agent": "IT",
+              "roles": [
+                "all"
+              ],
+              "keywords": "laptop,computer,device,equipment",
+              "value": null
+            }
+          ]
+        },
+        {
+          "topic": "identity",
+          "label": "Identity and multi-factor authentication",
+          "instruction": "Activate your Northstar account using the IT invitation and enroll an authenticator app before accessing work tools.",
+          "sources": [
+            {
+              "citation": "IT-01",
+              "document": "policies/it.md",
+              "section": "Identity and multi-factor authentication",
+              "instruction": "Activate your Northstar account using the IT invitation and enroll an authenticator app before accessing work tools.",
+              "topic": "identity",
+              "agent": "IT",
+              "roles": [
+                "all"
+              ],
+              "keywords": "account,mfa,2fa,login,password,sign",
+              "value": null
+            }
+          ]
+        },
+        {
+          "topic": "orientation",
+          "label": "Orientation",
+          "instruction": "Attend People Operations orientation on your first morning. Ask your coordinator for the calendar invite.",
+          "sources": [
+            {
+              "citation": "HR-02",
+              "document": "policies/hr.md",
+              "section": "Orientation",
+              "instruction": "Attend People Operations orientation on your first morning. Ask your coordinator for the calendar invite.",
+              "topic": "orientation",
+              "agent": "HR",
+              "roles": [
+                "all"
+              ],
+              "keywords": "induction,welcome,calendar,training",
+              "value": null
+            }
+          ]
+        },
+        {
+          "topic": "paperwork",
+          "label": "Employment paperwork",
+          "instruction": "Submit your signed offer and tax declaration to People Operations before your start date.",
+          "sources": [
+            {
+              "citation": "HR-01",
+              "document": "policies/hr.md",
+              "section": "Employment paperwork",
+              "instruction": "Submit your signed offer and tax declaration to People Operations before your start date.",
+              "topic": "paperwork",
+              "agent": "HR",
+              "roles": [
+                "all"
+              ],
+              "keywords": "documents,tax,contract,forms,payroll",
+              "value": null
+            }
+          ]
+        }
+      ],
+      "issues": [
+        {
+          "topic": "sponsor",
+          "label": "Contract sponsor and access expiry",
+          "type": "missing",
+          "sources": []
+        },
+        {
+          "topic": "vpn",
+          "label": "VPN access",
+          "type": "conflict",
+          "sources": [
+            {
+              "citation": "HR-04",
+              "document": "policies/hr.md",
+              "section": "Contractor network access",
+              "instruction": "Contractors must not receive VPN access. Use the supervised workspace on site.",
+              "topic": "vpn",
+              "agent": "HR",
+              "roles": [
+                "Contractor"
+              ],
+              "keywords": "network,vpn,remote,access",
+              "value": "denied"
+            },
+            {
+              "citation": "IT-04",
+              "document": "policies/it.md",
+              "section": "Contractor VPN setup",
+              "instruction": "Contractors must activate the company VPN on day one to connect to project resources.",
+              "topic": "vpn",
+              "agent": "IT",
+              "roles": [
+                "Contractor"
+              ],
+              "keywords": "network,vpn,remote,access",
+              "value": "required"
+            }
+          ]
+        }
+      ],
+      "collaboration": {
+        "coordinator": "Onboarding Coordinator",
+        "hr": {
+          "agent": "HR Specialist",
+          "citations": [
+            "HR-01",
+            "HR-02",
+            "HR-04"
+          ]
+        },
+        "it": {
+          "card": {
+            "name": "IT Specialist",
+            "description": "Retrieves role-specific IT setup and access instructions from Northstar guides.",
+            "url": "http://it-agent:8001/a2a",
+            "preferredTransport": "JSONRPC",
+            "protocolVersion": "0.3.0",
+            "version": "1.0.0",
+            "capabilities": {
+              "streaming": false,
+              "pushNotifications": false
+            },
+            "defaultInputModes": [
+              "application/json"
+            ],
+            "defaultOutputModes": [
+              "application/json"
+            ],
+            "skills": [
+              {
+                "id": "retrieve-it-requirements",
+                "name": "Retrieve IT requirements",
+                "description": "Finds cited IT tasks for a supported role.",
+                "tags": [
+                  "onboarding",
+                  "retrieval"
+                ]
+              }
+            ]
+          },
+          "request": {
+            "jsonrpc": "2.0",
+            "id": "ae4ab579-9735-493d-999d-d3bb2f4306b1",
+            "method": "message/send",
+            "params": {
+              "message": {
+                "kind": "message",
+                "role": "user",
+                "messageId": "269bcc38-f4e7-4192-8a5b-dd68bc6b1298",
+                "parts": [
+                  {
+                    "kind": "data",
+                    "data": {
+                      "intent": "retrieve-it-requirements",
+                      "role": "Contractor"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": "ae4ab579-9735-493d-999d-d3bb2f4306b1",
+            "result": {
+              "kind": "message",
+              "role": "agent",
+              "messageId": "dacdc431-9b8b-4183-b444-cdea97230207",
+              "parts": [
+                {
+                  "kind": "data",
+                  "data": {
+                    "requirements": [
+                      {
+                        "citation": "IT-01",
+                        "document": "policies/it.md",
+                        "section": "Identity and multi-factor authentication",
+                        "instruction": "Activate your Northstar account using the IT invitation and enroll an authenticator app before accessing work tools.",
+                        "topic": "identity",
+                        "agent": "IT",
+                        "roles": [
+                          "all"
+                        ],
+                        "keywords": "account,mfa,2fa,login,password,sign",
+                        "value": null
+                      },
+                      {
+                        "citation": "IT-04",
+                        "document": "policies/it.md",
+                        "section": "Contractor VPN setup",
+                        "instruction": "Contractors must activate the company VPN on day one to connect to project resources.",
+                        "topic": "vpn",
+                        "agent": "IT",
+                        "roles": [
+                          "Contractor"
+                        ],
+                        "keywords": "network,vpn,remote,access",
+                        "value": "required"
+                      },
+                      {
+                        "citation": "IT-05",
+                        "document": "policies/it.md",
+                        "section": "Managed laptop",
+                        "instruction": "Collect your managed laptop from the service desk and complete the device enrollment prompt on your first day.",
+                        "topic": "device",
+                        "agent": "IT",
+                        "roles": [
+                          "all"
+                        ],
+                        "keywords": "laptop,computer,device,equipment",
+                        "value": null
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "status": "rejected",
+      "timeline": [
+        {
+          "at": "2026-12-12T18:49:13+00:00",
+          "event": "draft_created"
+        },
+        {
+          "at": "2026-12-12T18:49:13+00:00",
+          "event": "issues_flagged",
+          "topics": [
+            "sponsor",
+            "vpn"
+          ]
+        },
+        {
+          "at": "2026-12-12T18:49:13+00:00",
+          "event": "hr_rejected",
+          "reviewer": "Taylor HR",
+          "note": "Resolve the conflicting VPN and missing sponsor policies."
+        }
+      ],
+      "decision": {
+        "reviewer": "Taylor HR",
+        "decision": "reject",
+        "note": "Resolve the conflicting VPN and missing sponsor policies."
+      },
+      "email_status": "not_sent"
+    }
+  },
+  "cited_answer": {
+    "http_status": 200,
+    "body": {
+      "status": "answered",
+      "answer": "Request membership in the Engineering Git organization. Have your team lead approve access to the repository you need.",
+      "sources": [
+        {
+          "citation": "IT-02",
+          "document": "policies/it.md",
+          "section": "Engineering repository access",
+          "instruction": "Request membership in the Engineering Git organization. Have your team lead approve access to the repository you need.",
+          "topic": "repository",
+          "agent": "IT",
+          "roles": [
+            "Software Engineer"
+          ],
+          "keywords": "git,github,code,repo,repository",
+          "value": null
+        }
+      ]
+    }
+  },
+  "unknown_answer": {
+    "http_status": 200,
+    "body": {
+      "status": "missing",
+      "answer": "I could not find an applicable policy for this question. Check with People Operations.",
+      "sources": []
+    }
+  },
+  "conflicting_answer": {
+    "http_status": 200,
+    "body": {
+      "status": "conflict",
+      "answer": "The retrieved policies disagree. Ask HR to resolve the conflict before acting.",
+      "sources": [
+        {
+          "citation": "HR-04",
+          "document": "policies/hr.md",
+          "section": "Contractor network access",
+          "instruction": "Contractors must not receive VPN access. Use the supervised workspace on site.",
+          "topic": "vpn",
+          "agent": "HR",
+          "roles": [
+            "Contractor"
+          ],
+          "keywords": "network,vpn,remote,access",
+          "value": "denied"
+        },
+        {
+          "citation": "IT-04",
+          "document": "policies/it.md",
+          "section": "Contractor VPN setup",
+          "instruction": "Contractors must activate the company VPN on day one to connect to project resources.",
+          "topic": "vpn",
+          "agent": "IT",
+          "roles": [
+            "Contractor"
+          ],
+          "keywords": "network,vpn,remote,access",
+          "value": "required"
+        }
+      ]
+    }
+  }
+}
